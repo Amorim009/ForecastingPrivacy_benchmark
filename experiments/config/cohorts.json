@@ -1,0 +1,72 @@
+{
+  "expected_datasets": {
+    "Gluonts_m1_monthly": {
+      "frequency": "M",
+      "horizon": 12,
+      "input_size": 24,
+      "seasonality": 12,
+      "test_sha256": "fa999ae863e45715d13ba4f1a453c937267bb6921dd8cfe010dc82a32f072eff",
+      "train_sha256": "7cf736cb3474595c6fd03cdfb2a95071e6f64fcac075400491d9c0e520e67e66"
+    },
+    "Gluonts_m1_quarterly": {
+      "frequency": "Q",
+      "horizon": 4,
+      "input_size": 8,
+      "seasonality": 4,
+      "test_sha256": "ead4a1d536fc15bc0274d67352057b477eca1c7c9f2dde7c2d1fb9931461d78f",
+      "train_sha256": "cfddba4a44f6319846922e024d70377e93c70924318f0efb7eea19727155f481"
+    },
+    "M3_Monthly": {
+      "frequency": "ME",
+      "horizon": 12,
+      "input_size": 24,
+      "seasonality": 12,
+      "test_sha256": "55882140c137dc1fb5724bee0fa34b256a98a3c24682facec0e129b728fc8d77",
+      "train_sha256": "7f8a71ff8d0a33c05b986d15daefaab041b2865c3e50b9d964f79ccb105994db"
+    },
+    "M3_Quarterly": {
+      "frequency": "QE",
+      "horizon": 4,
+      "input_size": 8,
+      "seasonality": 4,
+      "test_sha256": "916b455451af8eb7c6f52788be8b8344b3f97e8eb7095e6d1337a363b5416b80",
+      "train_sha256": "57d03e1033dd8e69e97eb9faacf791f993cd7f467bc429cbcf9d69ca6fb1d90f"
+    },
+    "NN3_Monthly": {
+      "frequency": "MS",
+      "horizon": 12,
+      "input_size": 24,
+      "seasonality": 12,
+      "test_sha256": "0af884ce07f8ba796551697bb38350d6fa0d455cfc6dbfaf051e08a3bc1f1207",
+      "train_sha256": "710b07b3edb6b9b2f5086bdf6ce9803c08eddee3d8ef613cf300c4969e6e0c2b"
+    },
+    "Tourism_Monthly": {
+      "frequency": "MS",
+      "horizon": 12,
+      "input_size": 24,
+      "seasonality": 12,
+      "test_sha256": "67d410c8d4aa61f063f563e895d21f004a9a5534860c9b54331d1efec943dc0a",
+      "train_sha256": "ff102a4049c20aea6673e7bc8def4ea7ed098159469150aac61d14aebefb2a5f"
+    },
+    "Tourism_Quarterly": {
+      "frequency": "QE",
+      "horizon": 4,
+      "input_size": 8,
+      "seasonality": 4,
+      "test_sha256": "9e2e891a7aa7f9ea5c13f3177baa6656e4573cf31cb941e21bb6004be291c32c",
+      "train_sha256": "7f092c7b42a7631fcdc421cb38100da3fdcf21824d4a5d463593f77365299f57"
+    }
+  },
+  "expected_series": {
+    "Gluonts_m1_monthly": 617,
+    "Gluonts_m1_quarterly": 203,
+    "M3_Monthly": 1428,
+    "M3_Quarterly": 756,
+    "NN3_Monthly": 111,
+    "Tourism_Monthly": 366,
+    "Tourism_Quarterly": 427
+  },
+  "schema": "paper-cohorts-v2",
+  "source_minimum_length_filter": false,
+  "synthetic_fit_length_filter": false
+}

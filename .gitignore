@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+lightning_logs/
+data/
+output/
+external/
+.env
+.env.*
+*.log
+*.ckpt
+*.pt
+*.pth

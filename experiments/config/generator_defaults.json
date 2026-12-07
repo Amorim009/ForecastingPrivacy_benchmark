@@ -1,0 +1,46 @@
+{
+  "methods": {
+    "DBA": {
+      "dba_iter": 10,
+      "dirichlet_alpha": 1.0,
+      "max_n_uids": 2
+    },
+    "Jittering": {
+      "sigma": 0.03
+    },
+    "MagnitudeWarping": {
+      "knot": 4,
+      "sigma": 0.2
+    },
+    "Scaling": {
+      "sigma": 0.1
+    },
+    "SeasonalMBB": {
+      "log": true,
+      "max_samples_in_stl": null
+    },
+    "TSDiff": {
+      "learning_rate": 0.001,
+      "max_epochs": 20,
+      "num_batches_per_epoch": 64
+    },
+    "TSMixup": {
+      "dirichlet_alpha": 1.5,
+      "max_n_uids": 3
+    },
+    "TimeDiff": {
+      "hidden": 256,
+      "learning_rate": 8e-05,
+      "num_layers": 3
+    },
+    "TimeVAE": {
+      "latent_dim": 8,
+      "max_epochs": 100,
+      "reconstruction_wt": 3.0
+    },
+    "TimeWarping": {
+      "knot": 4,
+      "sigma": 0.2
+    }
+  }
+}

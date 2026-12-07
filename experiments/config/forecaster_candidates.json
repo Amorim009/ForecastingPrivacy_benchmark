@@ -1,0 +1,1186 @@
+{
+  "candidates": {
+    "NHITS": [
+      {
+        "name": "reference",
+        "parameters": {}
+      },
+      {
+        "name": "random_01",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0009082739884891664,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_02",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0003976300987945707,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_03",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00020781909697079916,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_04",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.002064747389282276,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_05",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "small",
+          "learning_rate": 0.0014953641581010718,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_06",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0006388014405147495,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_07",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0013407220633601166,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "robust",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_08",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0002939154766807962,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_09",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0009519813196811889,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_10",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "small",
+          "learning_rate": 0.0002186412052577336,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_11",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0007642568198979737,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_12",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0005080650895019746,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_13",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0029839924399126935,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "robust",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_14",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0005526141150225984,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_15",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.000996443971708252,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_16",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00014169226906848517,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "robust",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_17",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0008954208568649144,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_18",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0010447172999514189,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "robust",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_19",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0007238120099542023,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_20",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00041585200168893613,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_21",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.00021349881523749747,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_22",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "small",
+          "learning_rate": 0.0013806183283465428,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_23",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0023185734020559753,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_24",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0014098584044244756,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_25",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0005000021734594423,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_26",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.00020627573042692948,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_27",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0006484191052589635,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_28",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0003497532876639554,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_29",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0002617611088616502,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "identity",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_30",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00018968076513387465,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_31",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0008504297446206408,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 128
+        }
+      },
+      {
+        "name": "random_32",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0028140455905762,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_33",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00011955306274218653,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_34",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.0004963084399134246,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_35",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0010869831604398354,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 256
+        }
+      },
+      {
+        "name": "random_36",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "small",
+          "learning_rate": 0.0023298731773307053,
+          "n_pool_kernel_size": [
+            1,
+            1,
+            1
+          ],
+          "pooling_mode": "MaxPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_37",
+        "parameters": {
+          "blocks": 1,
+          "frequency_policy": "flat",
+          "learning_rate": 0.00039445464762957494,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "standard",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_38",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0002490135231039669,
+          "n_pool_kernel_size": [
+            2,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "robust",
+          "width": 512
+        }
+      },
+      {
+        "name": "random_39",
+        "parameters": {
+          "blocks": 2,
+          "frequency_policy": "horizon",
+          "learning_rate": 0.0005226509157181972,
+          "n_pool_kernel_size": [
+            4,
+            2,
+            1
+          ],
+          "pooling_mode": "AvgPool1d",
+          "scaler_type": "identity",
+          "width": 512
+        }
+      }
+    ],
+    "PatchTST": [
+      {
+        "name": "reference",
+        "parameters": {}
+      },
+      {
+        "name": "random_01",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0001540048096844394,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_02",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.002005931262859148,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_03",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 3,
+          "hidden_size": 128,
+          "learning_rate": 0.00013561804641212366,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_04",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 1,
+          "hidden_size": 64,
+          "learning_rate": 0.00033612686431464314,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_05",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.0008301259598092645,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_06",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.0022380409668622107,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_07",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.000828840783489638,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_08",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.0004980552922213555,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_09",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.00048116961177244036,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_10",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 64,
+          "learning_rate": 0.0009517610632364195,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_11",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.00022681693168389157,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_12",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 3,
+          "hidden_size": 64,
+          "learning_rate": 0.00021782426321528665,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_13",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 3,
+          "hidden_size": 64,
+          "learning_rate": 0.00011381484409092166,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_14",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 1,
+          "hidden_size": 64,
+          "learning_rate": 0.0003806435876747716,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_15",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0005250300660074443,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_16",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 32,
+          "learning_rate": 0.0003709612972903355,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_17",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.0010205711852229603,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_18",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 3,
+          "hidden_size": 64,
+          "learning_rate": 0.002424254192274963,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_19",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 64,
+          "learning_rate": 0.0026004611549586224,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_20",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 3,
+          "hidden_size": 64,
+          "learning_rate": 0.00010079188152212048,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_21",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.0007314424666260535,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_22",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.0019467212071268027,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_23",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 1,
+          "hidden_size": 32,
+          "learning_rate": 0.00016797986134848577,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_24",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0007159253193421447,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_25",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 2,
+          "hidden_size": 64,
+          "learning_rate": 0.0004731999841231973,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_26",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 3,
+          "hidden_size": 32,
+          "learning_rate": 0.0014639809581492888,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_27",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 128,
+          "learning_rate": 0.0016979794070193558,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_28",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0016427107902405405,
+          "n_heads": 8,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_29",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.0005270916380598862,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_30",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 3,
+          "hidden_size": 64,
+          "learning_rate": 0.0003043176346837665,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_31",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 3,
+          "hidden_size": 32,
+          "learning_rate": 0.0005933832624193833,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_32",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0003335218987398183,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": true,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_33",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 32,
+          "learning_rate": 0.00014372608680682806,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_34",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0017572754445550898,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "standard"
+        }
+      },
+      {
+        "name": "random_35",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 1,
+          "hidden_size": 64,
+          "learning_rate": 0.0003553897354945758,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_36",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 128,
+          "learning_rate": 0.0003595623247701152,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": true,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_37",
+        "parameters": {
+          "dropout": 0.2,
+          "encoder_layers": 1,
+          "hidden_size": 64,
+          "learning_rate": 0.00018268078088352639,
+          "n_heads": 4,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "robust"
+        }
+      },
+      {
+        "name": "random_38",
+        "parameters": {
+          "dropout": 0.0,
+          "encoder_layers": 1,
+          "hidden_size": 32,
+          "learning_rate": 0.002777493218726003,
+          "n_heads": 8,
+          "patch_policy": "half",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      },
+      {
+        "name": "random_39",
+        "parameters": {
+          "dropout": 0.1,
+          "encoder_layers": 2,
+          "hidden_size": 64,
+          "learning_rate": 0.00015037723104492921,
+          "n_heads": 4,
+          "patch_policy": "full",
+          "revin": false,
+          "scaler_type": "identity"
+        }
+      }
+    ]
+  },
+  "datasets": [
+    [
+      "Gluonts",
+      "m1_monthly"
+    ],
+    [
+      "Gluonts",
+      "m1_quarterly"
+    ],
+    [
+      "M3",
+      "Monthly"
+    ],
+    [
+      "M3",
+      "Quarterly"
+    ],
+    [
+      "NN3",
+      "Monthly"
+    ],
+    [
+      "Tourism",
+      "Monthly"
+    ],
+    [
+      "Tourism",
+      "Quarterly"
+    ]
+  ],
+  "max_steps": {
+    "NHITS": 1000,
+    "PatchTST": 5000
+  },
+  "pruning": false,
+  "schema": "forecaster-validation-random-search-v1",
+  "seed": 20261106,
+  "selection_data": "Original validation only",
+  "source_minimum_length_filter": false
+}
