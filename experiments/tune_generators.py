@@ -10,7 +10,7 @@ from .common import (
 from .distance import compute
 from .fit_forecaster import fit_mase, require_accelerator
 from .generator_space import comparison_plan, tradeoff_plan, validation_plan
-from .releases import generate
+from .generate_series import generate
 
 
 def run_trial(task, phase, manifest, output, accelerator, forecasters, forecaster_hash):

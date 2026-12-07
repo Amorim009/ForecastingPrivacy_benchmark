@@ -11,7 +11,7 @@ from .common import (
     read_json, runtime_environment, save_csv, save_json, source_hash, split,
     stable_int, task_lock, validate_frame,
 )
-from .releases import generate
+from .generate_series import generate
 
 
 CONTROLS = ("OriginalBaseline", "GaussianReference")

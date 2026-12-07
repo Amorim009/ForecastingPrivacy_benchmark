@@ -13,7 +13,7 @@ from .common import (
 )
 from .forecaster_space import settings_for
 from .fit_forecaster import fit_mase, require_accelerator
-from .releases import generate, timediff_path
+from .generate_series import generate, timediff_path
 
 
 DEFAULT_OUTPUT = OUTPUT / "forecast"
