@@ -13,7 +13,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 ## Main files
 
 - [inputs.py](experiments/inputs.py) downloads and verifies the benchmark data.
-- [releases.py](experiments/releases.py) generates synthetic releases and the LPA and FPA baselines.
+- [releases.py](experiments/releases.py) runs the generators, including seven from [MetaForecast](https://github.com/vcerqueira/metaforecast) 0.2.2, and implements LPA and FPA.
 - [forecast_benchmark.py](experiments/forecast_benchmark.py) runs the forecasting benchmark and writes the NHITS and PatchTST tables.
 - [fit_forecaster.py](experiments/fit_forecaster.py) fits the forecasters and calculates MASE.
 - [privacy.py](experiments/privacy.py) runs the privacy experiments and writes the DCR and NNDR tables.
