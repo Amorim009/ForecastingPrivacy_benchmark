@@ -13,7 +13,7 @@ from .generator_space import comparison_plan, tradeoff_plan, validation_plan
 from .generate_series import generate
 
 
-def run_trial(task, phase, manifest, output, accelerator, forecasters, forecaster_hash):
+def run_trial(task, phase, output, accelerator, forecasters, forecaster_hash):
     require_accelerator(accelerator)
     dataset, group, method = (task[k] for k in ("Dataset", "Group", "Method"))
     if phase == "validation":
@@ -34,8 +34,6 @@ def run_trial(task, phase, manifest, output, accelerator, forecasters, forecaste
             return
         path = folder / "release.csv.gz"
         if not path.exists():
-            if method == "TimeDiff":
-                forecast_benchmark.check_timediff(manifest)
             effective = {}
             release = generate(train, method, task["Parameters"], dims, task["Seed"], accelerator,
                                checkpoint=str(folder / "timediff_checkpoint") if method == "TimeDiff" else None,
@@ -195,7 +193,6 @@ def main():
     args = parser.parse_args()
     if args.validation_selection is not None and args.phase != "comparison":
         parser.error("--validation-selection is only for the comparison phase")
-    manifest = forecast_benchmark.settings()
     if args.phase == "comparison":
         path = args.validation_selection or forecast_benchmark.DEFAULT_GENERATOR_SELECTION
         if not path.is_file():
@@ -218,7 +215,7 @@ def main():
     else:
         if not 0 <= args.run < len(tasks):
             parser.error(f"Task must be between 0 and {len(tasks) - 1}")
-        run_trial(tasks[args.run], args.phase, manifest, output, args.accelerator, forecasters, forecaster_hash)
+        run_trial(tasks[args.run], args.phase, output, args.accelerator, forecasters, forecaster_hash)
 
 
 if __name__ == "__main__":

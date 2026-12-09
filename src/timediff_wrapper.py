@@ -21,6 +21,18 @@ TIMEDIFF_ARGS = [
 UPSTREAM_COMMIT = "811e22d06ff521008b43fa80374506921d764c6c"
 
 
+def check_timediff_checkout(repo):
+    if not (repo / "models/ETDiff/gaussian_diffusion.py").is_file():
+        raise FileNotFoundError("Set GRASYNDA_TIMEDIFF_DIR or place pinned TimeDiff under external/TimeDiff")
+    git = ["git", "-C", str(repo)]
+    commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True).strip()
+    if commit != UPSTREAM_COMMIT:
+        raise ValueError("TimeDiff checkout differs from the benchmark revision")
+    if subprocess.check_output([*git, "diff", "--name-only", "HEAD", "--", "models/ETDiff"], text=True).strip():
+        raise ValueError("TimeDiff model files have local modifications")
+    return commit
+
+
 class TimeDiffWrapper:
     def __init__(self, window_size=None, max_steps=700000, batch_size=32,
                  learning_rate=8e-5, hidden=256, num_layers=3, model="lstm",
@@ -73,13 +85,10 @@ class TimeDiffWrapper:
         import pandas as pd
 
         values, freq = self._prepare(df)
-        if not (self.repo_path / "models/ETDiff/gaussian_diffusion.py").is_file():
-            raise FileNotFoundError("Pinned TimeDiff checkout required")
         config = {k: v for k, v in self.params.items()
                   if k not in {"repo_path", "python_executable", "freq"}}
         config["random_seed"] = int(config["random_seed"]) + self._calls
         config["repo_path"] = str(self.repo_path.resolve())
-        config["expected_commit"] = UPSTREAM_COMMIT
         if config["checkpoint_dir"] is not None:
             config["checkpoint_dir"] = str(Path(config["checkpoint_dir"]).resolve())
         with tempfile.TemporaryDirectory(prefix="grasynda_timediff_") as directory:
@@ -125,11 +134,7 @@ def _run_worker(directory):
     path = Path(directory)
     cfg = json.loads((path / "config.json").read_text(encoding="utf-8"))
     repo = Path(cfg["repo_path"])
-    commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
-    if commit != cfg["expected_commit"]:
-        raise RuntimeError("Unexpected TimeDiff revision; review before changing the pinned commit.")
-    if subprocess.check_output(["git", "-C", str(repo), "diff", "HEAD", "--", "models/ETDiff"], text=True).strip():
-        raise RuntimeError("Upstream TimeDiff model files have local modifications.")
+    commit = check_timediff_checkout(repo)
     sys.path.insert(0, str(repo))
     from models.ETDiff.blocks import RNN
     from models.ETDiff.gaussian_diffusion import GaussianDiffusion

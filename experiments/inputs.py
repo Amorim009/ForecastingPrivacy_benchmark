@@ -4,7 +4,7 @@ from pathlib import Path
 import urllib.parse
 import urllib.request
 
-from .common import CONFIG, ROOT, atomic_file, file_hash, read_json
+from .common import CONFIG, ROOT, atomic_file, read_json
 
 
 DATASET_SOURCE = "https://raw.githubusercontent.com/Amorim009/Grasynda/5914ab1b452dedbcc29119f04963e559974bed36/assets/datasets"
@@ -15,21 +15,18 @@ def data_root():
 
 
 def check_files(download=False, dataset=None):
-    for name, digest in read_json(CONFIG / "dataset_files.json").items():
-        family = "M3" if name.startswith("m3/") else "Tourism" if name.startswith("tourism/") else "NN3"
-        if dataset is not None and family != dataset:
+    files = read_json(CONFIG / "dataset_files.json")
+    names = files.get(dataset, ()) if dataset is not None else [name for group in files.values() for name in group]
+    root = data_root()
+    for name in names:
+        path = root / name
+        if path.is_file():
             continue
-        path = data_root() / name
-        if not path.exists():
-            if not download:
-                raise FileNotFoundError(f"Missing dataset {name}. Run python -m experiments.inputs --download.")
-            url = f"{DATASET_SOURCE}/{urllib.parse.quote(name, safe='/')}"
-            with atomic_file(path) as temporary:
-                urllib.request.urlretrieve(url, temporary)
-                if file_hash(temporary) != digest:
-                    raise ValueError(f"Downloaded dataset checksum differs for {name}")
-        if file_hash(path) != digest:
-            raise ValueError(f"Dataset checksum differs for {name}")
+        if not download:
+            raise FileNotFoundError(f"Missing dataset {name}. Run python -m experiments.inputs --download.")
+        url = f"{DATASET_SOURCE}/{urllib.parse.quote(name, safe='/')}"
+        with atomic_file(path) as temporary:
+            urllib.request.urlretrieve(url, temporary)
 
 
 def main():

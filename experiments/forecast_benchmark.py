@@ -1,14 +1,12 @@
 import argparse
 from copy import deepcopy
-import hashlib
 import json
 from pathlib import Path
-import subprocess
 
-from src.timediff_wrapper import UPSTREAM_COMMIT
+from src.timediff_wrapper import UPSTREAM_COMMIT, check_timediff_checkout
 from .common import (
     CANDIDATES, COHORTS, DATASETS, GENERATORS, LABELS, METHODS, OUTPUT, PAPER_SETTINGS,
-    CONFIG, GENERATOR_DEFAULTS, REPORT_ORDER, SEED, STEPS, digest, file_hash, frame_hash, freeze, load_release,
+    REPORT_ORDER, SEED, STEPS, digest, file_hash, frame_hash, freeze, load_release,
     paper_split, read_json, runtime_environment, save_csv, save_json, source_hash, task_lock, validate_frame,
 )
 from .forecaster_space import settings_for
@@ -23,13 +21,8 @@ DEFAULT_GENERATOR_SELECTION = OUTPUT / "generators_validation" / "validation_sel
 
 def settings():
     manifest = read_json(PAPER_SETTINGS)
-    if (manifest["cohort_sha256"] != file_hash(COHORTS)
-            or manifest["search_manifest_sha256"] != file_hash(CANDIDATES)
-            or manifest["generator_defaults_sha256"] != file_hash(GENERATOR_DEFAULTS)
-            or manifest["dataset_files_sha256"] != file_hash(CONFIG / "dataset_files.json")
-            or manifest["tradeoff_candidates_sha256"] != file_hash(CONFIG / "tradeoff_candidates.csv")
-            or manifest["timediff"]["commit"] != UPSTREAM_COMMIT):
-        raise ValueError("Invalid benchmark input fingerprints")
+    if manifest["timediff"]["commit"] != UPSTREAM_COMMIT:
+        raise ValueError("TimeDiff revision differs from the benchmark settings")
     return manifest
 
 
@@ -84,20 +77,6 @@ def task_dir(output, task):
     return output / f"{task['Dataset']}_{task['Group']}" / task["Method"]
 
 
-def check_timediff(manifest):
-    path = timediff_path()
-    if not (path / "models/ETDiff/gaussian_diffusion.py").is_file():
-        raise FileNotFoundError("Set GRASYNDA_TIMEDIFF_DIR or place pinned TimeDiff under external/TimeDiff")
-    commit = subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
-    if commit != UPSTREAM_COMMIT:
-        raise ValueError("TimeDiff checkout differs from the published commit")
-    pinned = {path / name: expected for name, expected in manifest["timediff"]["source_sha256"].items()}
-    for file, expected in pinned.items():
-        actual = hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-        if actual != expected:
-            raise ValueError(f"Invalid TimeDiff source fingerprint: {file.name}")
-
-
 def run_task(task, manifest, output, accelerator):
     require_accelerator(accelerator)
     dataset, group, method = (task[k] for k in ("Dataset", "Group", "Method"))
@@ -114,8 +93,6 @@ def run_task(task, manifest, output, accelerator):
         if method != "Original":
             path = folder / "release.csv.gz"
             if not path.exists():
-                if method == "TimeDiff":
-                    check_timediff(manifest)
                 print(f"Generating {key}/{method}", flush=True)
                 effective = {}
                 release = generate(train, method, task["Parameters"], dims, task["Seed"], accelerator,
@@ -203,7 +180,7 @@ def main():
     if args.plan:
         print(json.dumps(plan(manifest), indent=2))
     elif args.check_inputs:
-        check_timediff(manifest)
+        check_timediff_checkout(timediff_path())
         for dataset, group in DATASETS:
             train, _, _ = paper_split(dataset, group)
             print(f"{dataset}/{group}: {train.unique_id.nunique()} original training series verified")

@@ -1,8 +1,10 @@
 {
-  "NN3_COMPLETE(NN3 COMPLETE Data).csv": "ea25c83b459f7ca855f84522f115f569acc0742e96d73b95617d2b6a831f3aa3",
-  "m3/datasets/M3C.xls": "80e61bc47f181025904029a890224716ca638ada8cef3f916e2c0d405d584931",
-  "tourism/monthly_in.csv": "f93731e3a3644e5e83fed806c710c4ec12f11bed0ed9f91b9b7d684c2a4cf7e1",
-  "tourism/monthly_oos.csv": "e24d781f0dda6297baad079729abfa33800dce4604ec3d64473edb2cfef2d26a",
-  "tourism/quarterly_in.csv": "b16609622b721df571a7f5f78d83bdd52b23284c2c543a9380dc452ebf68e657",
-  "tourism/quarterly_oos.csv": "21fd710844445f75a98f13bf60dac3361ad9a840be911a6ac6cf8c6dd9b12d65"
+  "M3": ["m3/datasets/M3C.xls"],
+  "NN3": ["NN3_COMPLETE(NN3 COMPLETE Data).csv"],
+  "Tourism": [
+    "tourism/monthly_in.csv",
+    "tourism/monthly_oos.csv",
+    "tourism/quarterly_in.csv",
+    "tourism/quarterly_oos.csv"
+  ]
 }

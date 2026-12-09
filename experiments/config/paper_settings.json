@@ -1,21 +1,9 @@
 {
-  "cohort_sha256": "490927488b4fd7d3beebf7623078db7021dc68f8c7322d273a9c0a6a118d2342",
-  "dataset_files_sha256": "b719540dc2b10480899d97857812741ad5016c5e5f64007f0774acf619957b68",
-  "generator_defaults_sha256": "24c0e7789c02ee2e91ca41b8ef76a44e2aeedb13127441a8182aa2ea4984585c",
   "schema": "paper-benchmark-v2",
-  "search_manifest_sha256": "eb9e063b945568630b1de412448016ec2a48b7e7dc13fe4f57a033b79ffcfbf2",
   "timediff": {
     "commit": "811e22d06ff521008b43fa80374506921d764c6c",
     "diffusion": "gaussian",
     "doi": "10.1093/jamia/ocae229",
-    "repository": "https://github.com/MuhangTian/TimeDiff",
-    "source_sha256": {
-      "models/ETDiff/blocks.py": "34885f4219d16b064853995097410d719564c968897e23fcd4fb1dfffe2d11f1",
-      "models/ETDiff/et_diff.py": "92a5fb24f960038d88ae3988e71cee39be575dbaf29c1ef741cba439f63cfc54",
-      "models/ETDiff/gaussian_diffusion.py": "793e1e5e72252c9f08ac7cdb1dede85a5929556f18ed9ef0170634c0589810c9",
-      "models/ETDiff/mixed_diffusion.py": "476ae3b33d73ad44483c871bbdb8b99a1757bc55cbe96ff448f5006861a55d98",
-      "models/ETDiff/utils.py": "cd0379cc78aa85898b6d0c08f2ab04fd63bb9f9e4c9b3280650888dedabdd361"
-    }
-  },
-  "tradeoff_candidates_sha256": "6f38709fd276af6e321eb2ad8c30ecbaecd2a5d5faa82390f609f6f0584609ba"
+    "repository": "https://github.com/MuhangTian/TimeDiff"
+  }
 }

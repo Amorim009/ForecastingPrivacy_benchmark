@@ -12,7 +12,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 
 ## Main files
 
-- [inputs.py](experiments/inputs.py) downloads and verifies the benchmark data.
+- [inputs.py](experiments/inputs.py) downloads the benchmark data.
 - [common.py](experiments/common.py) defines the benchmark datasets, verifies the data splits, and handles result files.
 - [generate_series.py](experiments/generate_series.py) runs the generators, including seven from [MetaForecast](https://github.com/vcerqueira/metaforecast), and implements LPA and FPA.
 - [forecast_benchmark.py](experiments/forecast_benchmark.py) runs the forecasting benchmark and writes the NHITS and PatchTST tables.
@@ -30,5 +30,5 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [tsdiff_wrapper_gpu.py](src/tsdiff_wrapper_gpu.py) runs TSDiff on the benchmark datasets. [Original TSDiff implementation](https://github.com/amazon-science/unconditional-time-series-diffusion)
 - [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. [Original TimeDiff implementation](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c)
 - [requirements.txt](requirements.txt) lists the Python dependencies.
-- [experiments/config/](experiments/config/) stores the dataset checksums, benchmark settings, and tuning candidates.
+- [experiments/config/](experiments/config/) stores the dataset file list, benchmark settings, and tuning candidates.
 - [utils/load_data/](utils/load_data/) loads the M1, M3, NN3, and Tourism datasets.

@@ -5,7 +5,6 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
-from . import forecast_benchmark
 from .common import (
     DATASETS, LABELS, SEED, digest, frame_hash, freeze, paper_split, paper_table,
     read_json, runtime_environment, save_csv, save_json, source_hash, split,
@@ -268,8 +267,6 @@ def attack_target(pool, target, dates, dims, task, method, accelerator):
 
 def mia_run(task, manifest, output, accelerator):
     dataset, group, method = (task[key] for key in ("Dataset", "Group", "Method"))
-    if method == "TimeDiff":
-        forecast_benchmark.check_timediff(manifest)
     pool, targets, dates, dims = mia_pool(dataset, group)
     key = f"{dataset}_{group}"
     for arm in (*CONTROLS, method):

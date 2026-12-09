@@ -1,4 +1,6 @@
 import argparse
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -28,10 +30,18 @@ def run_trial(index, candidates, output, accelerator):
         print(json.dumps(read_json(result)))
 
 
+def select_candidates(trials):
+    selected = {model: {} for model in STEPS}
+    winners = trials.sort_values(["MASE", "index"]).drop_duplicates(["model", "dataset"])
+    for row in winners.itertuples(index=False):
+        selected[row.model][row.dataset] = row.candidate
+    return selected
+
+
 def summarize(candidates, output):
     import pandas as pd
 
-    chosen, rows, missing, environments = {model: {} for model in STEPS}, [], [], set()
+    rows, missing, environments = [], [], set()
     partitions = {}
     candidates_hash, code_hash = file_hash(CANDIDATES), source_hash()
     for index in range(560):
@@ -64,9 +74,7 @@ def summarize(candidates, output):
         results = output / "validation_results.csv"
         save_csv(results, frame.drop(columns=["settings", "environment"]))
         if not missing:
-            for (name, key), dataset_group in frame.groupby(["model", "dataset"], sort=False):
-                chosen[name][key] = dataset_group.sort_values(["MASE", "index"]).iloc[0].candidate
-            freeze(output / "selection_per_dataset.json", {"selected": chosen,
+            freeze(output / "selection_per_dataset.json", {"selected": select_candidates(frame),
                    "phase": "original_validation", "completed": 560,
                    "manifest_sha256": candidates_hash, "cohort_sha256": file_hash(COHORTS),
                    "source_sha256": code_hash, "trials_sha256": file_hash(results)})
@@ -74,19 +82,28 @@ def summarize(candidates, output):
 
 
 def load_validation_selection(path):
+    import pandas as pd
+
     record = read_json(path)
-    candidates = read_json(CANDIDATES)["candidates"]
+    candidates = read_json(CANDIDATES)
+    results = (path.parent / "validation_results.csv").read_bytes()
     if (record.get("phase") != "original_validation" or record["completed"] != 560
             or record["manifest_sha256"] != file_hash(CANDIDATES)
             or record["cohort_sha256"] != file_hash(COHORTS) or record["source_sha256"] != source_hash()
-            or record["trials_sha256"] != file_hash(path.parent / "validation_results.csv")):
+            or record["trials_sha256"] != sha256(results).hexdigest()):
         raise ValueError("Invalid forecaster validation selection")
-    if set(record["selected"]) != set(STEPS):
-        raise ValueError("Incomplete forecaster validation models")
-    for model, chosen in record["selected"].items():
-        if (set(chosen) != {f"{d}_{g}" for d, g in DATASETS}
-                or set(chosen.values()) - {entry["name"] for entry in candidates[model]}):
-            raise ValueError("Invalid forecaster validation candidates")
+
+    trials = pd.read_csv(BytesIO(results), dtype={"MASE": float}, float_precision="round_trip")
+    columns = ["index", "model", "dataset", "candidate"]
+    observed = list(trials.sort_values("index")[columns].itertuples(index=False, name=None))
+    expected = []
+    for index in range(560):
+        model, entry, (dataset, group) = task(index, candidates)
+        expected.append((index, model, f"{dataset}_{group}", entry["name"]))
+    if observed != expected or not trials.MASE.between(0, float("inf"), inclusive="left").all():
+        raise ValueError("Invalid forecaster validation trials")
+    if record["selected"] != select_candidates(trials):
+        raise ValueError("Forecaster selection differs from the validation minimum")
     return record
 
 
