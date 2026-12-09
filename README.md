@@ -16,9 +16,9 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [generate_series.py](experiments/generate_series.py) runs the generators, including seven from [MetaForecast](https://github.com/vcerqueira/metaforecast), and implements LPA and FPA.
 - [forecast_benchmark.py](experiments/forecast_benchmark.py) runs the forecasting benchmark and writes the NHITS and PatchTST tables.
 - [fit_forecaster.py](experiments/fit_forecaster.py) fits the forecasters and calculates MASE.
-- [privacy.py](experiments/privacy.py) runs the privacy experiments and writes the DCR and NNDR tables.
+- [privacy.py](experiments/privacy.py) provides the command-line entry point for DCR, NNDR, and membership inference.
 - [distance.py](experiments/distance.py) computes DCR and NNDR for a release.
-- [MIA.py](experiments/MIA.py) generates shadow releases, fits the attack, and calculates ROC AUC.
+- [MIA.py](experiments/MIA.py) implements the membership-inference attack using paired shadow releases and value-based features, then scores the random forest with ROC AUC.
 - [tune_forecasters.py](experiments/tune_forecasters.py) selects NHITS and PatchTST settings on original validation data.
 - [tune_generators.py](experiments/tune_generators.py) runs generator tuning, the privacy–forecasting trade-off, and the comparison with defaults.
 - [forecaster_space.py](experiments/forecaster_space.py) defines the forecaster search space.
