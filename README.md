@@ -7,7 +7,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - **Generators.** Grasynda, SeasonalMBB, Jittering, Scaling, Magnitude Warping, Time Warping, DBA, TSMixup, TimeVAE, TSDiff, and TimeDiff.
 - **Baselines.** Original-data training and two noise-based anonymization methods, LPA and FPA.
 - **Forecasting.** NHITS and PatchTST train on released series and forecast held-out observations from the original series. Accuracy is measured by mean absolute scaled error (MASE).
-- **Privacy.** Distance to Closest Record (DCR), Nearest Neighbour Distance Ratio (NNDR), and a value-only membership-inference attack scored by ROC AUC.
+- **Privacy.** Distance to Closest Record (DCR), Nearest Neighbour Distance Ratio (NNDR), and a time series membership-inference attack scored by ROC AUC.
 - **Tuning.** Random search selects settings on validation data. The generator comparison evaluates defaults and selected settings on the held-out test horizon.
 
 ## Main files
