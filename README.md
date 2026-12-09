@@ -1,4 +1,5 @@
-# Grasynda
+#Synthetic Time Series Generation: A Benchmark
+for Privacy-Aware Forecasting
 
 Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Forecasting*. The benchmark covers seven monthly and quarterly datasets from M1, M3, Tourism, and NN3.
 
