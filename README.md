@@ -1,5 +1,4 @@
-#Synthetic Time Series Generation: A Benchmark
-for Privacy-Aware Forecasting
+# Synthetic Time Series Generation: A Benchmark for Privacy-Aware Forecasting
 
 Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Forecasting*. The benchmark covers seven monthly and quarterly datasets from M1, M3, Tourism, and NN3.
 
@@ -14,6 +13,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 ## Main files
 
 - [inputs.py](experiments/inputs.py) downloads and verifies the benchmark data.
+- [common.py](experiments/common.py) defines the benchmark datasets, verifies the data splits, and handles result files.
 - [generate_series.py](experiments/generate_series.py) runs the generators, including seven from [MetaForecast](https://github.com/vcerqueira/metaforecast), and implements LPA and FPA.
 - [forecast_benchmark.py](experiments/forecast_benchmark.py) runs the forecasting benchmark and writes the NHITS and PatchTST tables.
 - [fit_forecaster.py](experiments/fit_forecaster.py) fits the forecasters and calculates MASE.
@@ -28,4 +28,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [timevae.py](src/timevae/timevae.py) implements the TimeVAE encoder and decoder.
 - [timevae_wrapper_gpu.py](src/timevae_wrapper_gpu.py) runs TimeVAE on the benchmark datasets.
 - [tsdiff_wrapper_gpu.py](src/tsdiff_wrapper_gpu.py) runs TSDiff on the benchmark datasets. [Original TSDiff implementation](https://github.com/amazon-science/unconditional-time-series-diffusion)
-- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. [Upstream TimeDiff checkout](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c)
+- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. [Original TimeDiff implementation](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c)
+- [requirements.txt](requirements.txt) lists the Python dependencies.
+- [experiments/config/](experiments/config/) stores the dataset checksums, benchmark settings, and tuning candidates.
+- [utils/load_data/](utils/load_data/) loads the M1, M3, NN3, and Tourism datasets.
