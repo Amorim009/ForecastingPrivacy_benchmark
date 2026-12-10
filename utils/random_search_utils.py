@@ -70,6 +70,7 @@ def build_unique_param_sets(
     selected: List[Dict[str, Any]] = []
     finite_total = finite_search_space_size(param_distributions)
     effective_trials = n_trials if finite_total is None else min(n_trials, finite_total)
+    shuffle_grid = finite_total is not None and effective_trials < finite_total
     requested_unique = max(0, effective_trials - len(seen))
     if requested_unique == 0:
         return []
@@ -85,11 +86,15 @@ def build_unique_param_sets(
         if finite_total is not None:
             current_n_iter = min(batch_size, max_total_requests - total_requested)
 
+        rng = np.random.RandomState(seed + total_requested)
         sampler = ParameterSampler(
             param_distributions=param_distributions,
             n_iter=current_n_iter,
-            random_state=seed + total_requested,
+            random_state=rng,
         )
+        if shuffle_grid:
+            sampler = list(sampler)
+            rng.shuffle(sampler)
         total_requested += current_n_iter
         for params in sampler:
             if normalize_fn is not None:

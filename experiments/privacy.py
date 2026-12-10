@@ -7,8 +7,8 @@ import pandas as pd
 
 from . import MIA, forecast_benchmark
 from .common import (
-    DATASETS, LABELS, OUTPUT, SEED, digest, frame_hash, load_release, paper_split,
-    paper_table, read_json, save_csv, source_hash, validate_frame,
+    DATASETS, LABELS, OUTPUT, SEED, add_privacy_ranks, digest, frame_hash, load_release,
+    paper_split, read_json, save_csv, source_hash, validate_frame,
 )
 from .distance import compute, load_series_matrix
 
@@ -57,8 +57,7 @@ def distance_tables(tasks, manifest_hash, forecasts, output):
         raise ValueError("Mixed release runtime environments")
     frame = pd.DataFrame(rows)
     for metric in ("DCR", "NNDR"):
-        save_csv(output / f"{metric.lower()}_table.csv",
-                 paper_table(frame, f"{metric}_Mean", ("Original", "Random Noise")))
+        add_privacy_ranks(frame, f"{metric}_Mean", ("Original", "Random Noise"))
     save_csv(output / "distance_results.csv", frame)
 
 

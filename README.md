@@ -12,10 +12,10 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 
 ## Main files
 
-- [inputs.py](experiments/inputs.py) downloads the benchmark data.
+- [inputs.py](experiments/inputs.py) downloads the benchmark datasets from their public archives and verifies the data splits.
 - [common.py](experiments/common.py) defines the benchmark datasets, verifies the data splits, and handles result files.
 - [generate_series.py](experiments/generate_series.py) runs the generators, including seven from [MetaForecast](https://github.com/vcerqueira/metaforecast), and implements LPA and FPA.
-- [forecast_benchmark.py](experiments/forecast_benchmark.py) runs the forecasting benchmark and writes the NHITS and PatchTST tables.
+- [forecast_benchmark.py](experiments/forecast_benchmark.py) evaluates NHITS and PatchTST and saves their results in `output/forecast/results.csv`.
 - [fit_forecaster.py](experiments/fit_forecaster.py) fits the forecasters and calculates MASE.
 - [privacy.py](experiments/privacy.py) provides the command-line entry point for DCR, NNDR, and membership inference.
 - [distance.py](experiments/distance.py) computes DCR and NNDR for a release.
@@ -32,3 +32,15 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [requirements.txt](requirements.txt) lists the Python dependencies.
 - [experiments/config/](experiments/config/) stores the dataset file list, benchmark settings, and tuning candidates.
 - [utils/load_data/](utils/load_data/) loads the M1, M3, NN3, and Tourism datasets.
+
+## Run the benchmark
+
+Use Python 3.12 with the dependencies in `requirements.txt` and place the pinned TimeDiff checkout in `external/TimeDiff`. Select the CPU option on machines without a GPU.
+
+Run the scripts as Python modules from the repository root. For tuning, forecasting, and membership inference, use the plan option to list the tasks, then summarize after completing them.
+
+1. **Data.** Use the `--download` option in [inputs.py](experiments/inputs.py) to save the datasets in `data/`. M1 comes from GluonTS. [M3](https://robjhyndman.com/tsdldata/), [Tourism](https://robjhyndman.com/hyndsight/tourism-time-series/), and [NN3](http://www.neural-forecasting-competition.com/NN3/) come from public archives.
+2. **Forecaster tuning.** [tune_forecasters.py](experiments/tune_forecasters.py) selects NHITS and PatchTST settings. See `validation_results.csv` and `selection_per_dataset.json` in `output/forecaster_tuning/`.
+3. **Generator tuning.** The validation phase of [tune_generators.py](experiments/tune_generators.py) uses the NHITS settings from step 2 to select the generator settings with the lowest validation MASE. See `trials.csv` and `validation_selection.json` in `output/generators_validation/`.
+4. **Forecasting.** [forecast_benchmark.py](experiments/forecast_benchmark.py) generates releases and evaluates both forecasters. See MASE and ranks in `output/forecast/results.csv`.
+5. **Privacy.** [privacy.py](experiments/privacy.py) scores the forecasting releases (`distance_results.csv`) and runs membership inference (`mia_results.csv` and `mia_targets.csv`). See `output/privacy/`.

@@ -6,7 +6,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
 from .common import (
-    DATASETS, LABELS, SEED, digest, frame_hash, freeze, paper_split, paper_table,
+    DATASETS, LABELS, SEED, add_privacy_ranks, digest, frame_hash, freeze, paper_split,
     read_json, runtime_environment, save_csv, save_json, source_hash, split,
     stable_int, task_lock, validate_frame,
 )
@@ -309,4 +309,6 @@ def mia_summarize(tasks, output, selection_hash):
     frame = pd.DataFrame(rows)
     save_csv(output / "mia_targets.csv", frame)
     means = frame.groupby(["Dataset", "Method"], as_index=False).AUC.mean()
-    save_csv(output / "mia_table.csv", paper_table(means, "AUC", CONTROLS, mia=True))
+    means["Mean_AUC"] = means.groupby("Method").AUC.transform("mean")
+    add_privacy_ranks(means, "AUC", CONTROLS, mia=True)
+    save_csv(output / "mia_results.csv", means)

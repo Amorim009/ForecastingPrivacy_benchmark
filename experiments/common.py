@@ -197,19 +197,16 @@ def validation_split(dataset, group):
     return train, context, validation, dims
 
 
-def paper_table(rows, metric, controls, *, mia=False):
+def add_privacy_ranks(rows, metric, controls, *, mia=False):
     import numpy as np
 
-    values = rows.pivot(index="Method", columns="Dataset", values=metric).loc[:, list(REPORT_ORDER)]
-    if not np.isfinite(values.to_numpy()).all():
-        raise ValueError(f"Incomplete or invalid {metric} table")
-    shown = values.round(3)
-    evaluated = values.loc[~values.index.isin(controls)]
-    ranking = (evaluated - 0.5).abs() if mia else evaluated
-    ranks = ranking.rank(ascending=mia, method="average").mean(axis=1)
-    if mia:
-        shown["Avg. AUC"] = values.mean(axis=1).round(3)
-    shown["Average_Rank"] = ranks.round(2)
-    order = list(ranks.sort_values(kind="stable").index)
-    controls = [name for name in controls if name in shown.index]
-    return shown.loc[order + controls if mia else controls + order].reset_index()
+    if (rows.duplicated(["Dataset", "Method"]).any()
+            or set(rows.Dataset) != set(REPORT_ORDER)
+            or not rows.groupby("Method").size().eq(len(REPORT_ORDER)).all()
+            or not np.isfinite(rows[metric]).all()):
+        raise ValueError(f"Incomplete or invalid {metric} results")
+    evaluated = rows.loc[~rows.Method.isin(controls)]
+    values = evaluated[metric]
+    ranks = ((values - 0.5).abs() if mia else values).groupby(evaluated.Dataset).rank(ascending=mia)
+    rows[f"{metric}_Rank"] = ranks
+    rows[f"{metric}_Average_Rank"] = ranks.groupby(evaluated.Method).transform("mean")

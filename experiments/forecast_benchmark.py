@@ -6,7 +6,7 @@ from pathlib import Path
 from src.timediff_wrapper import UPSTREAM_COMMIT, check_timediff_checkout
 from .common import (
     CANDIDATES, COHORTS, DATASETS, GENERATORS, LABELS, METHODS, OUTPUT, PAPER_SETTINGS,
-    REPORT_ORDER, SEED, STEPS, digest, file_hash, frame_hash, freeze, load_release,
+    SEED, STEPS, digest, file_hash, frame_hash, freeze, load_release,
     paper_split, read_json, runtime_environment, save_csv, save_json, source_hash, task_lock, validate_frame,
 )
 from .forecaster_space import settings_for
@@ -151,16 +151,17 @@ def summarize(tasks, output, selection_hash):
     if len(environments) > 1:
         raise ValueError("Mixed forecast runtime environments")
     if rows:
-        frame = pd.DataFrame(rows)
-        save_csv(output / "results.csv", frame)
+        frame = pd.DataFrame(rows).assign(Rank=float("nan"), Mean_MASE=float("nan"),
+                                          Average_Rank=float("nan"))
         if not missing:
-            for model in STEPS:
-                table = (frame[frame.Model.eq(model)].pivot(index="Method", columns="Dataset", values="MASE")
-                         .loc[:, list(REPORT_ORDER)])
-                table["Mean_MASE"] = table.mean(axis=1)
-                table["Average_Rank"] = table.loc[:, list(REPORT_ORDER)].rank().mean(axis=1)
-                save_csv(output / f"{model.lower()}_paper_table.csv",
-                         table.sort_values("Average_Rank").reset_index())
+            by_method = frame.groupby(["Model", "Method"])
+            if (frame.duplicated(["Model", "Dataset", "Method"]).any()
+                    or not by_method.size().eq(len(DATASETS)).all()):
+                raise ValueError("Incomplete or duplicate forecast results")
+            frame["Rank"] = frame.groupby(["Model", "Dataset"]).MASE.rank()
+            frame["Mean_MASE"] = by_method.MASE.transform("mean")
+            frame["Average_Rank"] = by_method.Rank.transform("mean")
+        save_csv(output / "results.csv", frame)
     print(json.dumps({"completed": len(tasks) - len(missing), "planned": len(tasks), "missing": missing}))
 
 
