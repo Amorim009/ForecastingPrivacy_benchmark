@@ -28,7 +28,7 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [timevae.py](src/timevae/timevae.py) implements the TimeVAE encoder and decoder.
 - [timevae_wrapper_gpu.py](src/timevae_wrapper_gpu.py) runs TimeVAE on the benchmark datasets.
 - [tsdiff_wrapper_gpu.py](src/tsdiff_wrapper_gpu.py) runs TSDiff on the benchmark datasets. [Original TSDiff implementation](https://github.com/amazon-science/unconditional-time-series-diffusion)
-- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. Use the [original TimeDiff implementation at commit `811e22d`](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c) in `external/TimeDiff/`.
+- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. Use the [original TimeDiff implementation]`.
 - [requirements.txt](requirements.txt) lists the Python dependencies.
 - [experiments/config/](experiments/config/) stores the dataset file list, benchmark settings, and tuning candidates.
 - [utils/load_data/](utils/load_data/) loads the M1, M3, NN3, and Tourism datasets.
