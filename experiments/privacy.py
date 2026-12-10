@@ -63,7 +63,7 @@ def distance_tables(tasks, manifest_hash, forecasts, output):
 
 def main():
     parser = argparse.ArgumentParser()
-    action = parser.add_mutually_exclusive_group(required=True)
+    action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", action="store_true")
     action.add_argument("--distance", action="store_true")
     action.add_argument("--mia-run", type=int, metavar="TASK")
@@ -87,7 +87,11 @@ def main():
                           "train_releases": MIA.TRAIN_RELEASES, "eval_releases": MIA.EVAL_RELEASES}, indent=2))
     elif args.distance:
         distance_tables(tasks, manifest["selection_sha256"], args.forecasts, args.output)
-    elif args.summarize_mia:
+    elif args.mia_run is None:
+        if not args.summarize_mia:
+            distance_tables(tasks, manifest["selection_sha256"], args.forecasts, args.output)
+            for task in shadow.values():
+                MIA.mia_run(task, manifest, args.output, args.accelerator)
         MIA.mia_summarize(list(shadow.values()), args.output, manifest["selection_sha256"])
     else:
         if args.mia_run not in shadow:

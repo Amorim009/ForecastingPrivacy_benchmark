@@ -167,7 +167,7 @@ def summarize(tasks, output, selection_hash):
 
 def main():
     parser = argparse.ArgumentParser()
-    action = parser.add_mutually_exclusive_group(required=True)
+    action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", action="store_true")
     action.add_argument("--check-inputs", action="store_true")
     action.add_argument("--run", type=int, metavar="TASK")
@@ -190,7 +190,10 @@ def main():
             parser.error("completed forecaster and generator validation selections required")
         manifest = selected_settings(manifest, args.forecaster_selection, args.generator_selection)
         tasks = plan(manifest)
-        if args.summarize:
+        if args.run is None:
+            if not args.summarize:
+                for task in tasks:
+                    run_task(task, manifest, args.output, args.accelerator)
             summarize(tasks, args.output, manifest["selection_sha256"])
             return
         if not 0 <= args.run < len(tasks):

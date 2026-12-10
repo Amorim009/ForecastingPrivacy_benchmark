@@ -181,8 +181,8 @@ def summarize(tasks, phase, output, forecasters, forecaster_hash):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["tradeoff", "validation", "comparison"])
-    action = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument("phase", nargs="?", default="validation", choices=["tradeoff", "validation", "comparison"])
+    action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", action="store_true")
     action.add_argument("--run", type=int, metavar="TASK")
     action.add_argument("--summarize", action="store_true")
@@ -210,7 +210,10 @@ def main():
     output = args.output or OUTPUT / f"generators_{args.phase}"
     if args.plan:
         print(json.dumps([{"index": i, **task} for i, task in enumerate(tasks)], indent=2))
-    elif args.summarize:
+    elif args.run is None:
+        if not args.summarize:
+            for task in tasks:
+                run_trial(task, args.phase, output, args.accelerator, forecasters, forecaster_hash)
         summarize(tasks, args.phase, output, forecasters, forecaster_hash)
     else:
         if not 0 <= args.run < len(tasks):

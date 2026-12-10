@@ -109,7 +109,7 @@ def load_validation_selection(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    action = parser.add_mutually_exclusive_group(required=True)
+    action = parser.add_mutually_exclusive_group()
     action.add_argument("--plan", action="store_true")
     action.add_argument("--run", type=int, metavar="TASK")
     action.add_argument("--summarize", action="store_true")
@@ -123,7 +123,10 @@ def main():
         raise ValueError("Source and frozen Appendix B search space differ")
     if args.plan:
         print(json.dumps([task(i, candidates) for i in range(560)], indent=2))
-    elif args.summarize:
+    elif args.run is None:
+        if not args.summarize:
+            for index in range(560):
+                run_trial(index, candidates, args.output, args.accelerator)
         summarize(candidates, args.output)
     else:
         if not 0 <= args.run < 560:

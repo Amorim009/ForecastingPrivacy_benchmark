@@ -28,19 +28,19 @@ Code for *Synthetic Time Series Generation: A Benchmark for Privacy-Aware Foreca
 - [timevae.py](src/timevae/timevae.py) implements the TimeVAE encoder and decoder.
 - [timevae_wrapper_gpu.py](src/timevae_wrapper_gpu.py) runs TimeVAE on the benchmark datasets.
 - [tsdiff_wrapper_gpu.py](src/tsdiff_wrapper_gpu.py) runs TSDiff on the benchmark datasets. [Original TSDiff implementation](https://github.com/amazon-science/unconditional-time-series-diffusion)
-- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. [Original TimeDiff implementation](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c)
+- [timediff_wrapper.py](src/timediff_wrapper.py) runs TimeDiff on the benchmark datasets. Use the [original TimeDiff implementation at commit `811e22d`](https://github.com/MuhangTian/TimeDiff/tree/811e22d06ff521008b43fa80374506921d764c6c) in `external/TimeDiff/`.
 - [requirements.txt](requirements.txt) lists the Python dependencies.
 - [experiments/config/](experiments/config/) stores the dataset file list, benchmark settings, and tuning candidates.
 - [utils/load_data/](utils/load_data/) loads the M1, M3, NN3, and Tourism datasets.
 
 ## Run the benchmark
 
-Use Python 3.12 with the dependencies in `requirements.txt` and place the pinned TimeDiff checkout in `external/TimeDiff`. Select the CPU option on machines without a GPU.
+Use Python 3.12 and install the dependencies in `requirements.txt`.
 
-Run the scripts as Python modules from the repository root. For tuning, forecasting, and membership inference, use the plan option to list the tasks, then summarize after completing them.
+Run the scripts as Python modules from the repository root. Each experiment script writes its CSVs when it finishes. For CPU runs, use `--accelerator cpu`.
 
 1. **Data.** Use the `--download` option in [inputs.py](experiments/inputs.py) to save the datasets in `data/`. M1 comes from GluonTS. [M3](https://robjhyndman.com/tsdldata/), [Tourism](https://robjhyndman.com/hyndsight/tourism-time-series/), and [NN3](http://www.neural-forecasting-competition.com/NN3/) come from public archives.
 2. **Forecaster tuning.** [tune_forecasters.py](experiments/tune_forecasters.py) selects NHITS and PatchTST settings. See `validation_results.csv` and `selection_per_dataset.json` in `output/forecaster_tuning/`.
-3. **Generator tuning.** The validation phase of [tune_generators.py](experiments/tune_generators.py) uses the NHITS settings from step 2 to select the generator settings with the lowest validation MASE. See `trials.csv` and `validation_selection.json` in `output/generators_validation/`.
+3. **Generator tuning.** [tune_generators.py](experiments/tune_generators.py) uses the NHITS settings from step 2 to select the generator settings with the lowest validation MASE. See `trials.csv` and `validation_selection.json` in `output/generators_validation/`.
 4. **Forecasting.** [forecast_benchmark.py](experiments/forecast_benchmark.py) generates releases and evaluates both forecasters. See MASE and ranks in `output/forecast/results.csv`.
 5. **Privacy.** [privacy.py](experiments/privacy.py) scores the forecasting releases (`distance_results.csv`) and runs membership inference (`mia_results.csv` and `mia_targets.csv`). See `output/privacy/`.
